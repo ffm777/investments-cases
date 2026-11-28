@@ -27,7 +27,26 @@ function render(){
   slide.querySelectorAll('[data-until]').forEach(el=>{el.hidden=full||revealed[i]>=Number(el.dataset.until);});
  });
  $('viewSelect').value=String(position);$('previous').disabled=position===0;
+ const nav=$('viewNav');
+ if(nav){
+  const buttons=[...nav.children];
+  buttons.forEach((button,i)=>{
+   if(i===position)button.setAttribute('aria-current','step');
+   else button.removeAttribute('aria-current');
+   const total=maxSteps(slides[i]);
+   const complete=total>0&&revealed[i]===total;
+   button.toggleAttribute('data-complete',complete);
+   button.firstElementChild.textContent=complete?'✓':String(i+1);
+   button.setAttribute('aria-label','View '+(i+1)+', '+slides[i].dataset.title+(complete?', complete':''));
+  });
+ }
  const max=maxSteps(slides[position]),step=revealed[position];
+ const progress=$('viewProgress');
+ if(progress){
+  progress.max=Math.max(1,max);
+  progress.value=step;
+  progress.hidden=max===0;
+ }
  $('stepStatus').textContent='View '+(position+1)+' of '+slides.length+' · '+step+' of '+max+' solution steps shown';
  $('next').textContent=step<max?'Reveal next step':position<slides.length-1?'Next view →':'Discussion complete';
  $('next').disabled=step===max&&position===slides.length-1;
@@ -52,8 +71,26 @@ function mount(html){
  // Only authenticated, locally decrypted course content is inserted here.
  $('content').innerHTML=html;slides=[...$('content').querySelectorAll('.slide')];
  if(!Number.isInteger(expectedViews)||expectedViews<1||slides.length!==expectedViews)throw new Error('Incomplete solution. Please reload the page.');
- position=0;revealed=slides.map(()=>0);full=false;$('viewSelect').replaceChildren();
- slides.forEach((slide,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=String(i+1).padStart(2,'0')+' · '+slide.dataset.title;$('viewSelect').append(option);});
+ position=0;revealed=slides.map(()=>0);full=false;$('viewSelect').replaceChildren();$('viewNav')?.replaceChildren();
+ slides.forEach((slide,i)=>{
+  const option=document.createElement('option');
+  option.value=String(i);option.textContent=String(i+1).padStart(2,'0')+' · '+slide.dataset.title;
+  $('viewSelect').append(option);
+  const nav=$('viewNav');
+  if(!nav)return;
+  const button=document.createElement('button');
+  button.type='button';button.className='case-step solution-view';
+  const icon=document.createElement('span');
+  icon.className='case-step-icon';icon.setAttribute('aria-hidden','true');
+  const label=document.createElement('span');
+  label.textContent=slide.dataset.title
+    .replace(/^Gate \d+ · /,'')
+    .replace(/^Recommendation and /,'Verdict and ')
+    .replace('The spreadsheet case','Spreadsheet setup')
+    .replace('Operating free cash flows','Operating FCF');
+  button.append(icon,label);button.addEventListener('click',()=>go(i));
+  nav.append(button);
+ });
  $('locked').hidden=true;$('solution').hidden=false;document.body.classList.add('unlocked');render();
 }
 async function unlock(password){
@@ -63,7 +100,7 @@ async function unlock(password){
  finally{password='';busy=false;$('unlockButton').disabled=false;}
 }
 function lock(){
- saveKey('');$('solution').hidden=true;$('content').replaceChildren();$('viewSelect').replaceChildren();slides=[];revealed=[];position=0;full=false;
+ saveKey('');$('solution').hidden=true;$('content').replaceChildren();$('viewSelect').replaceChildren();$('viewNav')?.replaceChildren();slides=[];revealed=[];position=0;full=false;
  document.body.classList.remove('unlocked','full-solution');$('locked').hidden=false;$('accessStatus').textContent='Solution locked.';$('accessKey').value='';$('accessKey').focus();
  if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{});
 }
@@ -94,7 +131,6 @@ document.addEventListener('keydown',event=>{
  if(event.key==='ArrowLeft'){event.preventDefault();go(position-1);}
 });
 // Do not retain decrypted course content in the browser's back/forward cache.
-window.addEventListener('pagehide',()=>{$('content').replaceChildren();$('solution').hidden=true;$('locked').hidden=false;document.body.classList.remove('unlocked','full-solution');});
+window.addEventListener('pagehide',()=>{$('content').replaceChildren();$('viewNav')?.replaceChildren();$('viewSelect').replaceChildren();slides=[];revealed=[];$('solution').hidden=true;$('locked').hidden=false;document.body.classList.remove('unlocked','full-solution');});
 window.addEventListener('pageshow',event=>{if(event.persisted){const key=storedKey();if(key)void unlock(key);}});
 const initialKey=storedKey();if(initialKey)void unlock(initialKey);
-

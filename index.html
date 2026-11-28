@@ -6,24 +6,52 @@
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="Instructor overview of the guided Investments cases at Wiesbaden Business School.">
 <title>Investments Lab · Instructor overview</title>
-<style>
-:root{--ink:#2B2533;--muted:#6E6878;--paper:#F6F5FA;--line:#DCD8E4;--green:#5B4C9E;--light:#EEEBF8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
-header{padding:22px max(5vw,20px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14px}header strong{letter-spacing:.12em}
-main{max-width:1060px;margin:auto;padding:52px 24px 30px}.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--green);font-weight:700}h1{font-size:clamp(34px,5vw,54px);line-height:1.12;letter-spacing:-.035em;margin:14px 0 22px}.lead{max-width:720px;font-size:20px;margin-bottom:35px}
-.cases{display:grid;gap:16px}.case{display:grid;grid-template-columns:110px 1fr 145px;gap:24px;align-items:start;padding:28px;background:white;border:1px solid var(--line);border-radius:15px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}.case:hover{border-color:var(--green);box-shadow:0 4px 16px #3620470B}.case:focus-visible{outline:3px solid #7A6B9E;outline-offset:4px}
-.chapter{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding-top:5px}h2{font-size:25px;line-height:1.25;margin:0 0 10px}.description{margin:0;color:var(--muted);font-size:16px}.url{display:block;margin-top:14px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.action{text-align:right;display:flex;flex-direction:column;gap:10px;align-items:flex-end}.duration{font-size:14px;color:var(--muted)}.open{display:inline-block;background:var(--green);color:white;padding:9px 14px;border-radius:8px;font-size:15px;white-space:nowrap}
-.note{font-size:15px;background:var(--light);border-left:3px solid var(--green);padding:15px 18px;margin:28px 0}footer{font-size:13px;color:var(--muted);padding:10px 0 20px}
-@media(max-width:700px){main{padding:32px 16px}.case{grid-template-columns:1fr;gap:12px;padding:22px}.action{flex-direction:row;align-items:center;justify-content:space-between;text-align:left}.chapter{padding:0}header{font-size:12px}}@media(max-width:440px){header{flex-direction:column;gap:3px}}
-/* HSRM muted palette */ a,a:visited{color:#5B4C9E} h1,h2{color:#362047} .result,.answer{color:#362047}
-</style>
-<link rel="stylesheet" href="shared/instructor-progress.css?v=case-tabs-20261117">
+<link rel="stylesheet" href="shared/case-layout.css?v=investments-20261128">
+<link rel="stylesheet" href="shared/instructor-progress.css?v=instructor-layout-20261128">
 </head>
 <body>
-<header class="instructor-header"><strong>INVESTMENTS / LAB</strong><nav class="case-tabs" role="tablist" aria-label="Case studies by chapter"><button type="button" class="case-tab" id="case-tab-chapter2" role="tab" data-case="chapter2" aria-controls="case-panel-chapter2" aria-selected="true">Chapter 2</button><button type="button" class="case-tab" id="case-tab-chapter3" role="tab" data-case="chapter3" aria-controls="case-panel-chapter3" aria-selected="false" tabindex="-1">Chapter 3</button><button type="button" class="case-tab" id="case-tab-chapter4" role="tab" data-case="chapter4" aria-controls="case-panel-chapter4" aria-selected="false" tabindex="-1">Chapter 4</button><button type="button" class="case-tab" id="case-tab-chapter5" role="tab" data-case="chapter5" aria-controls="case-panel-chapter5" aria-selected="false" tabindex="-1">Chapter 5</button></nav><span class="header-school">Wiesbaden Business School</span></header>
+<header class="chapter-masthead">
+  <div class="chapter-masthead-inner">
+    <div class="chapter-masthead-title">
+      <p class="chapter-kicker">Instructor overview</p>
+      <h1>Guided case studies</h1>
+    </div>
+    <div class="chapter-masthead-side">
+      <p class="chapter-school">Wiesbaden Business School · Investments</p>
+    </div>
+    <p class="lead">Choose a chapter to preview the case, open its instructor solution or follow live class progress.</p>
+  </div>
+</header>
+<div class="case-stepbar instructor-overview-tabs">
+  <div class="case-stepbar-inner">
+    <nav class="case-tabs" role="tablist" aria-label="Case studies by chapter">
+      <button type="button" class="case-tab" id="case-tab-chapter2" role="tab" data-case="chapter2" aria-controls="case-panel-chapter2" aria-selected="true" aria-label="Chapter 2 · Time value of money">
+        <span class="case-step-icon" aria-hidden="true">2</span><span>Time value of money</span>
+      </button>
+      <button type="button" class="case-tab" id="case-tab-chapter3" role="tab" data-case="chapter3" aria-controls="case-panel-chapter3" aria-selected="false" tabindex="-1" aria-label="Chapter 3 · Interest rates">
+        <span class="case-step-icon" aria-hidden="true">3</span><span>Interest rates</span>
+      </button>
+      <button type="button" class="case-tab" id="case-tab-chapter4" role="tab" data-case="chapter4" aria-controls="case-panel-chapter4" aria-selected="false" tabindex="-1" aria-label="Chapter 4 · Valuing stocks">
+        <span class="case-step-icon" aria-hidden="true">4</span><span>Valuing stocks</span>
+      </button>
+      <button type="button" class="case-tab" id="case-tab-chapter5" role="tab" data-case="chapter5" aria-controls="case-panel-chapter5" aria-selected="false" tabindex="-1" aria-label="Chapter 5 · Investment decisions">
+        <span class="case-step-icon" aria-hidden="true">5</span><span>Investment decisions</span>
+      </button>
+    </nav>
+  </div>
+</div>
 <main>
-<p class="eyebrow">Instructor overview</p><h1>Guided case studies</h1>
-<p class="lead">Start a class session and follow completion at each checkpoint. Use Preview case to prepare without adding to the participation count. Instructor solutions for Chapters 2–5 use the same access key.</p>
-<section id="instructorLogin"><form><div><label for="instructorKey">Instructor access key</label><input id="instructorKey" type="password" autocomplete="current-password" required></div><button type="submit">Open instructor tools</button></form></section><p id="liveConnection" role="status"></p><button type="button" id="signOut" hidden>Sign out</button><div class="cases" id="casePanels">
+<section id="instructorLogin" aria-label="Instructor sign-in">
+  <form>
+    <div><label for="instructorKey">Instructor access key</label><input id="instructorKey" type="password" autocomplete="current-password" required></div>
+    <button type="submit">Open instructor tools</button>
+  </form>
+</section>
+<div class="instructor-connection">
+  <p id="liveConnection" role="status"></p>
+  <button type="button" id="signOut" hidden>Sign out</button>
+</div>
+<div class="cases" id="casePanels">
 <a class="case" href="chapter2/" data-solution="chapter2/solution/" data-solution-views="6" aria-label="Open Chapter 2: One business. Four payment offers."><span class="chapter">Chapter 2</span><div><h2>One business. Four payment offers.</h2><p class="description">Compare payment offers using present values, annuities and growing cash flows.</p><span class="url">ffm777.github.io/investments-cases/chapter2/</span></div><div class="action"><span class="duration">25–35 minutes</span><span class="open">Open case →</span></div></a>
 <a class="case" href="chapter3/" data-solution="chapter3/solution/" data-solution-views="6" aria-label="Open Chapter 3: Funding an expansion"><span class="chapter">Chapter 3</span><div><h2>Funding an expansion</h2><p class="description">Convert interest quotations, interpret the yield curve and match funding to payment dates.</p><span class="url">ffm777.github.io/investments-cases/chapter3/</span></div><div class="action"><span class="duration">20–25 minutes</span><span class="open">Open case →</span></div></a>
 <a class="case" href="chapter4/" data-solution="chapter4/solution/" data-solution-views="6" aria-label="Open Chapter 4: Valuing Allianz"><span class="chapter">Chapter 4</span><div><h2>Valuing Allianz</h2><p class="description">Value dividends, test assumptions and build a two-stage growth model. Includes an optional bond extension.</p><span class="url">ffm777.github.io/investments-cases/chapter4/</span></div><div class="action"><span class="duration">30–40 minutes</span><span class="open">Open case →</span></div></a>
@@ -35,5 +63,3 @@ main{max-width:1060px;margin:auto;padding:52px 24px 30px}.eyebrow{font-size:13px
 <script src="shared/live-config.js"></script><script src="shared/instructor-progress.js?v=case-tabs-20261117"></script>
 </body>
 </html>
-
-
