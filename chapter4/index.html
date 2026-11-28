@@ -46,7 +46,7 @@ svg{width:100%;max-width:680px;height:auto} .result{padding:12px;background:var(
 .case-stepbar-inner { padding-block: 10px; }
 .case-stepbar nav {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   margin: 0 0 8px;
 }
@@ -74,7 +74,7 @@ svg{width:100%;max-width:680px;height:auto} .result{padding:12px;background:var(
   font-size: .8125rem;
   font-weight: 700;
 }
-.case-stepbar a[aria-disabled="true"] { color: var(--muted); opacity: 1; pointer-events: none; }
+.case-stepbar a[aria-disabled="true"] { background: var(--paper); color: var(--muted); opacity: 1; pointer-events: none; }
 .case-stepbar a[aria-current="step"] { border-color: #BDB5E3; background: var(--light); }
 .case-step[data-complete] .case-step-icon { border-color: #BDB5E3; background: var(--light); color: #362047; }
 .case-step[aria-current="step"] .case-step-icon { border-color: var(--green); background: var(--green); color: #fff; }
@@ -110,13 +110,8 @@ section[data-case-gate] .case-gate-next { display: none; }
 @media (max-width: 760px) {
   .chapter-masthead-inner, .case-stepbar-inner { padding-inline: 16px; }
 }
-#brief { margin-top: 0; padding: 0; }
-#caseBrief { border: 0; padding: 0; }
-#caseBrief > summary { padding: 14px 20px; color: #362047; border-radius: 15px; }
-#caseBrief > summary::marker { color: var(--green); }
-.case-brief-body { padding: 0 20px 12px; }
-.case-brief-body h2 { margin-top: 5px; }
-#caseStartActions { padding: 0 20px 20px; }
+#brief { margin-top: 0; }
+#brief:not([hidden]) + .case-resume { display: none; }
 #caseActions[hidden] { display: none; }
 #liveStatus { margin-top: 0; }
 #liveStatus:empty { display: none; }
@@ -130,11 +125,13 @@ section[data-case-gate] .case-gate-next { display: none; }
 }
 @media (max-width: 640px) {
   .case-stepbar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; }
+  .case-stepbar a[href="#brief"] { grid-column: 1 / -1; }
 }
 @media print {
   .chapter-masthead { background: transparent; color: #362047; border-bottom: 1px solid var(--line); }
   .chapter-kicker, .chapter-masthead .lead, .chapter-school { color: inherit; }
-  .case-stepbar { display: none; }
+  .case-stepbar, #caseStartActions { display: none; }
+  #brief[hidden] { display: block !important; }
   section[data-case-available][hidden]:is([data-case-gate],[data-case-extra]) { display: block !important; }
 }
 </style><link rel="stylesheet" href="../shared/number-input.css?v=flex-numbers-20261117"><link rel="stylesheet" href="../shared/case-gates.css?v=guided-20261117"></head><body><header class="chapter-masthead">
@@ -144,7 +141,7 @@ section[data-case-gate] .case-gate-next { display: none; }
       <h1>Valuing Allianz</h1>
     </div>
     <div class="chapter-masthead-side">
-      <p class="chapter-school">Wiesbaden Business School</p>
+      <p class="chapter-school">Wiesbaden Business School · Investments</p>
       <div class="meta">
         <span>30–40 minutes</span>
         <span>Work in pairs</span>
@@ -152,13 +149,14 @@ section[data-case-gate] .case-gate-next { display: none; }
         <span>No sign-in</span>
       </div>
     </div>
-    <p class="lead">A dividend is observable. A share value depends on assumptions. What would have to be true to justify a price of €380?</p>
+    <p class="lead">Value Allianz shares using dividend forecasts and test how growth and the cost of equity affect the result.</p>
   </div>
 </header>
-<div class="case-stepbar" hidden>
+<div class="case-stepbar">
   <div class="case-stepbar-inner">
     <nav aria-label="Case phases">
-      <a class="case-step" href="#phase1" aria-current="step"><span class="case-step-icon" aria-hidden="true">1</span><span class="case-step-label">Dividend valuation</span></a>
+      <a class="case-step" href="#brief" aria-label="Step 0, The Brief" aria-current="step"><span class="case-step-icon" aria-hidden="true">0</span><span class="case-step-label">The Brief</span></a>
+      <a class="case-step" href="#phase1" aria-disabled="true" tabindex="-1"><span class="case-step-icon" aria-hidden="true">1</span><span class="case-step-label">Dividend valuation</span></a>
       <a class="case-step" href="#phase2" aria-disabled="true" tabindex="-1"><span class="case-step-icon" aria-hidden="true">2</span><span class="case-step-label">Sensitivity</span></a>
       <a class="case-step" href="#phase3" aria-disabled="true" tabindex="-1"><span class="case-step-icon" aria-hidden="true">3</span><span class="case-step-label">Implied growth</span></a>
       <a class="case-step" href="#phase4" aria-disabled="true" tabindex="-1"><span class="case-step-icon" aria-hidden="true">4</span><span class="case-step-label">Two-stage model</span></a>
@@ -175,14 +173,10 @@ section[data-case-gate] .case-gate-next { display: none; }
   </div>
 </div>
 <main>
-<section id="brief" aria-label="The Brief">
-  <details id="caseBrief" open>
-    <summary>The Brief</summary>
-    <div class="case-brief-body">
-      <h2>Facts, assumptions and a valuation date</h2><p>You are preparing a short valuation note on Allianz SE. Start with a common set of assumptions so that you can compare calculations. Then develop and defend your own scenario.</p><div class="table-wrap"><table><thead><tr><th>Input</th><th>Value</th><th>Status in this exercise</th></tr></thead><tbody><tr><th>Dividend for fiscal 2025</th><td>€17.10 per share</td><td>Reported by Allianz; paid in 2026</td></tr><tr><th>Starting dividend D₀</th><td>€17.10</td><td>Assume this dividend has just been paid at t = 0</td></tr><tr><th>Reference share price</th><td>€380.00</td><td>Fixed teaching benchmark; not a current market quotation</td></tr><tr><th>Equity cost of capital r</th><td>6.00% per year</td><td>Teaching assumption, not an estimated Allianz cost of equity</td></tr><tr><th>Long-run dividend growth g</th><td>2.00% per year</td><td>Teaching assumption, not management guidance</td></tr></tbody></table></div><p>Use an idealised annual timeline: value the share immediately after D₀, with D₁ arriving exactly one year later. All values are per share. Ignore personal taxes and transaction costs. The exercise is not a valuation as of today's calendar date.</p><p>Allianz's capital management policy targets a regular dividend payout of 60% of adjusted attributable net income and additional capital returns, including buybacks. Its stated medium-term core EPS growth ambition is 7–9%. These are useful context, but an EPS target is not automatically a perpetual dividend-growth forecast. <a href="https://www.allianz.com/en/investor_relations/share/dividend.html" target="_blank" rel="noopener">Dividend policy and history</a> · <a href="https://www.allianz.com/content/dam/onemarketing/azcom/Allianz_com/investor-relations/en/share/equitystory/videos/en-2605-allianz-equity-story.pdf" target="_blank" rel="noopener">Allianz equity story, May 2026</a>.</p><p class="note">The numerical checks assess your calculations under stated assumptions. They do not establish that a particular growth rate or share value is objectively correct.</p>
-      <p class="small">Complete each gate to unlock the next section. English and German number formats are accepted, including thousands separators, spaces and decimal commas or points. Check the “Read as” note for ambiguous entries. Enter rates as percentages, e.g. 2 for 2%. Keep full precision until the final answer: report money to cents and rates to four decimal places.</p>
-    </div>
-  </details>
+<section id="brief" aria-labelledby="briefTitle">
+  <p class="eyebrow" id="briefTitle">Step 0 · The Brief</p>
+  <h2>Facts, assumptions and a valuation date</h2><p>You are preparing a short valuation note on Allianz SE. Start with a common set of assumptions so that you can compare calculations. Then develop and defend your own scenario.</p><div class="table-wrap"><table><thead><tr><th>Input</th><th>Value</th><th>Status in this exercise</th></tr></thead><tbody><tr><th>Dividend for fiscal 2025</th><td>€17.10 per share</td><td>Reported by Allianz; paid in 2026</td></tr><tr><th>Starting dividend D₀</th><td>€17.10</td><td>Assume this dividend has just been paid at t = 0</td></tr><tr><th>Reference share price</th><td>€380.00</td><td>Fixed teaching benchmark; not a current market quotation</td></tr><tr><th>Equity cost of capital r</th><td>6.00% per year</td><td>Teaching assumption, not an estimated Allianz cost of equity</td></tr><tr><th>Long-run dividend growth g</th><td>2.00% per year</td><td>Teaching assumption, not management guidance</td></tr></tbody></table></div><p>Use an idealised annual timeline: value the share immediately after D₀, with D₁ arriving exactly one year later. All values are per share. Ignore personal taxes and transaction costs. The exercise is not a valuation as of today's calendar date.</p><p>Allianz's capital management policy targets a regular dividend payout of 60% of adjusted attributable net income and additional capital returns, including buybacks. Its stated medium-term core EPS growth ambition is 7–9%. These are useful context, but an EPS target is not automatically a perpetual dividend-growth forecast. <a href="https://www.allianz.com/en/investor_relations/share/dividend.html" target="_blank" rel="noopener">Dividend policy and history</a> · <a href="https://www.allianz.com/content/dam/onemarketing/azcom/Allianz_com/investor-relations/en/share/equitystory/videos/en-2605-allianz-equity-story.pdf" target="_blank" rel="noopener">Allianz equity story, May 2026</a>.</p><p class="note">The numerical checks assess your calculations under stated assumptions. They do not establish that a particular growth rate or share value is objectively correct.</p>
+  <p class="small">Complete each gate to unlock the next section. English and German number formats are accepted, including thousands separators, spaces and decimal commas or points. Check the “Read as” note for ambiguous entries. Enter rates as percentages, e.g. 2 for 2%. Keep full precision until the final answer: report money to cents and rates to four decimal places.</p>
   <div id="caseStartActions"><button id="startCase" class="primary" type="button">Start case</button></div>
 </section>
 <section id="phase1" data-case-gate="1" hidden><p class="eyebrow">01 / 4 · About 7 minutes</p><h2>From the last dividend to today's model value</h2><label class="field">Which cash flow belongs in the numerator of the Gordon model?<select id="dividendChoice"><option value="">Choose</option><option value="d0">D₀, the dividend already paid</option><option value="d1">D₁, the next expected dividend</option></select><span id="fb-dividendChoice" class="feedback"></span></label><div id="basefields"></div><label class="field">Under these assumptions, the model value is…<select id="comparison"><option value="">Choose</option><option value="above">Above the €380 benchmark</option><option value="below">Below the €380 benchmark</option><option value="equal">Equal to the €380 benchmark</option></select><span id="fb-comparison" class="feedback"></span></label><div class="actions"><button class="primary" data-check="1">Check the base case</button><span id="status1" role="status"></span></div><details><summary>Hint 1 · The cash-flow date matters</summary><p>D₀ is already paid and is not part of the future cash flows. Grow it once to obtain D₁.</p></details><details><summary>Hint 2 · Gordon growth model</summary><p class="formula">D₁ = D₀ × (1 + g)<br>P₀ = D₁ / (r − g), requiring r &gt; g</p></details><details><summary>Show worked solution · Base case</summary><p>D₁ = €17.442. P₀ = 17.442 / (0.06 − 0.02) = <strong>€436.05</strong>. This is €56.05 above the benchmark. It is a conditional model result, not proof of mispricing or a risk-free arbitrage opportunity.</p></details></section>
@@ -207,11 +201,10 @@ const live=await window.InvestmentsLive.start('chapter4');
 const KEY=live.key('investments-chapter4-v1'),specs={},done=new Set(),D0=17.1,R=.06,G=.02,P=380;
 const caseFlow=window.InvestmentsCaseFlow.create(done);
 const stepbar=document.querySelector('.case-stepbar');
-const steps=[...stepbar.querySelectorAll('.case-step')];
+const steps=[...stepbar.querySelectorAll('a[href^="#phase"]')];
 const extensions=stepbar.querySelector('.case-extensions');
-const panelLinks=[...steps,...extensions.querySelectorAll('a')];
+const panelLinks=[...stepbar.querySelectorAll('a[href^="#"]')];
 const panels=panelLinks.map(link=>$(link.hash.slice(1)));
-const brief=$('caseBrief');
 let started=false;
 let selectedPanel=0;
 function updateStepbarHeight(){
@@ -239,18 +232,26 @@ function progress(){
   caseFlow.sync();
   const count=done.size;
   const allRequiredDone=count===steps.length;
-  const lastAvailablePanel=allRequiredDone?panels.length-1:count;
+  const lastAvailablePanel=started?(allRequiredDone?panels.length-1:count+1):0;
   selectedPanel=Math.min(selectedPanel,lastAvailablePanel);
-  extensions.hidden=!allRequiredDone;
+  extensions.hidden=!started||!allRequiredDone;
+  $('caseActions').hidden=!started;
+  startButton.textContent=started?'Continue case':'Start case';
   panels.forEach((panel,index)=>{
-    panel.hidden=!started||index!==selectedPanel;
-    panel.toggleAttribute('data-case-available',started&&index<=lastAvailablePanel);
+    panel.hidden=index!==selectedPanel;
+    panel.toggleAttribute('data-case-available',index<=lastAvailablePanel);
   });
 
   $('bar').value=count;
   const progressText=count+' of '+steps.length+' checkpoints completed';
   if($('progress').textContent!==progressText)$('progress').textContent=progressText;
   steps.forEach((step,index)=>{
+    // The shared gate logic opens Task 1. At entry it opens after Start case.
+    if(!started){
+      step.setAttribute('aria-disabled','true');
+      step.tabIndex=-1;
+      step.title='Start the case from The Brief.';
+    }
     const completed=done.has(index+1);
     step.toggleAttribute('data-complete',completed);
     step.querySelector('.case-step-icon').textContent=completed?'✓':String(index+1);
@@ -262,16 +263,9 @@ function progress(){
     else link.removeAttribute('aria-current');
   });
 }
-function renderIntro(){
-  brief.open=!started;
-  $('caseStartActions').hidden=started;
-  $('caseActions').hidden=!started;
-  stepbar.hidden=!started;
-  updateStepbarHeight();
-}
 function startCase(){
   started=true;
-  renderIntro();
+  selectedPanel=Math.min(done.size+1,steps.length);
   progress();
   save();
   focusSelectedPanel();
@@ -281,8 +275,8 @@ function focusSelectedPanel(){
   const heading=panel.querySelector('h2');
   heading.tabIndex=-1;
   heading.focus({preventScroll:true});
-  const scrollTarget=brief.open?panel:$('brief');
-  scrollTarget.scrollIntoView({block:'start'});
+  updateStepbarHeight();
+  panel.scrollIntoView({block:'start'});
 }
 panelLinks.forEach((link,index)=>{
   link.addEventListener('click',event=>{
@@ -302,7 +296,7 @@ function check(p,report=true){if((report&&!started)||!caseFlow.canCheck(p))retur
     }else done.delete(p);
   }
   $('status'+p).textContent=ok?'Checkpoint complete.':'Revisit the marked entries.';
-  if(advance)selectedPanel=p;
+  if(advance)selectedPanel=p+1;
   progress();
   save();
   if(advance)focusSelectedPanel();
@@ -324,14 +318,6 @@ try{
   started=saved.started===true||(saved.started===undefined&&hasLegacyWork);
 }catch{}
 const cphase={dividendChoice:1,comparison:1,direction:2,validity:2,bondtype:5};document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',()=>{const p=specs[e.id]?.phase||cphase[e.id];if(p){done.delete(p);$('status'+p).textContent='Changed — check this phase again.';e.removeAttribute('aria-invalid');delete e.dataset.ok;if($('fb-'+e.id))$('fb-'+e.id).textContent='';progress()}if(['ownr','owng','ownvalue'].includes(e.id))$('ownfeedback').textContent='Inputs changed — check your calculation again.';save()}));document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>check(Number(b.dataset.check))));$('checkOwn').addEventListener('click',()=>own());$('showOwn').addEventListener('click',()=>own(true));$('print').addEventListener('click',()=>window.print());
-let briefOpenBeforePrint;
-window.addEventListener('beforeprint',()=>{
-  briefOpenBeforePrint=brief.open;
-  brief.open=true;
-});
-window.addEventListener('afterprint',()=>{
-  if(briefOpenBeforePrint!==undefined)brief.open=briefOpenBeforePrint;
-});
 $('reset').addEventListener('click',()=>{
   if(!confirm('Clear your Chapter 4 answers on this device?'))return;
   document.querySelectorAll('input,select,textarea').forEach(e=>{
@@ -344,26 +330,20 @@ $('reset').addEventListener('click',()=>{
   selectedPanel=0;
   started=false;
   $('ownfeedback').textContent='Enter your assumptions and calculate a value before checking.';
-  renderIntro();
   progress();
   save();
-  $('brief').scrollIntoView({block:'start'});
-  startButton.focus({preventScroll:true});
+  focusSelectedPanel();
 });
 window.InvestmentsNumbers.mount();
 if(started){
   caseFlow.restore(check);
-  selectedPanel=Math.min(done.size,steps.length-1);
+  selectedPanel=Math.min(done.size+1,steps.length);
 }
-renderIntro();
+updateStepbarHeight();
 progress();
 startButton.removeEventListener('click',queueStart);
 startButton.disabled=false;
-startButton.textContent='Start case';
 startButton.addEventListener('click',startCase);
-if(startRequested){
-  if(started)focusSelectedPanel();
-  else startCase();
-}
+if(startRequested)startCase();
 })();
 </script></body></html>
