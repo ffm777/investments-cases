@@ -8,7 +8,9 @@
 <title>Investments Lab · Instructor overview</title>
 <link rel="stylesheet" href="shared/case-layout.css?v=investments-20261128">
 <link rel="stylesheet" href="shared/instructor-progress.css?v=instructor-layout-20261128">
-</head>
+<style>
+#solo5{padding:18px 22px;background:white;border:1px solid var(--line);border-radius:14px;margin:12px 0;font-size:15px;overflow-wrap:anywhere}#solo5 h3{margin:0 0 8px}#solo5 summary{color:var(--green);font-weight:bold;cursor:pointer}#solo5 progress{width:100%;accent-color:var(--green)}#solo5 label{display:block;margin:10px 0}#solo5 input{max-width:100%}#solo5 button{margin:6px 6px 6px 0}#solo5 a{font-weight:bold}
+</style></head>
 <body>
 <header class="chapter-masthead">
   <div class="chapter-masthead-inner">
@@ -55,11 +57,48 @@
 <a class="case" href="chapter2/" data-solution="chapter2/solution/" data-solution-views="6" aria-label="Open Chapter 2: One business. Four payment offers."><span class="chapter">Chapter 2</span><div><h2>One business. Four payment offers.</h2><p class="description">Compare payment offers using present values, annuities and growing cash flows.</p><span class="url">ffm777.github.io/investments-cases/chapter2/</span></div><div class="action"><span class="duration">25–35 minutes</span><span class="open">Open case →</span></div></a>
 <a class="case" href="chapter3/" data-solution="chapter3/solution/" data-solution-views="6" aria-label="Open Chapter 3: Funding an expansion"><span class="chapter">Chapter 3</span><div><h2>Funding an expansion</h2><p class="description">Convert interest quotations, interpret the yield curve and match funding to payment dates.</p><span class="url">ffm777.github.io/investments-cases/chapter3/</span></div><div class="action"><span class="duration">20–25 minutes</span><span class="open">Open case →</span></div></a>
 <a class="case" href="chapter4/" data-solution="chapter4/solution/" data-solution-views="6" aria-label="Open Chapter 4: Valuing Allianz"><span class="chapter">Chapter 4</span><div><h2>Valuing Allianz</h2><p class="description">Value dividends, test assumptions and build a two-stage growth model. Includes an optional bond extension.</p><span class="url">ffm777.github.io/investments-cases/chapter4/</span></div><div class="action"><span class="duration">30–40 minutes</span><span class="open">Open case →</span></div></a>
-<a class="case" href="chapter5/" data-solution="chapter5/solution/" data-solution-views="8" aria-label="Open Chapter 5: Green Wheels"><span class="chapter">Chapter 5</span><div><h2>Green Wheels</h2><p class="description">Build a bike-sharing business case in a spreadsheet. Check cash flows, NPV, IRR, payback and sensitivity.</p><span class="url">ffm777.github.io/investments-cases/chapter5/</span></div><div class="action"><span class="duration">45–60 minutes</span><span class="open">Open case →</span></div></a>
+<a class="case" href="chapter5/" data-solution="chapter5/solution/" data-solution-views="8" aria-label="Open Chapter 5: Green Wheels"><span class="chapter">Chapter 5</span><div><h2>Green Wheels</h2><p class="description">Build an individual Excel model, compare NPV and payback, then defend a launch decision.</p><span class="url">ffm777.github.io/investments-cases/chapter5/</span></div><div class="action"><span class="duration">60–75 minutes</span><span class="open">Open case →</span></div></a>
 </div>
 <p class="note">For class, share the direct case address or its QR code. Participants join the active session automatically. Reloading the same browser counts once per session. Passed gates stay counted; written reasoning still needs discussion. Counts describe browsers or groups.</p>
 <footer>Instructor navigation · Publicly accessible overview</footer>
 </main>
 <script src="shared/live-config.js"></script><script src="shared/instructor-progress.js?v=case-tabs-20261117"></script>
-</body>
+<template id="homework5"><div id="solo5"><h3>Individual homework</h3>
+<a href="chapter5/?homework=1" id="soloLink">Open homework without live tracking</a> · <button type="button" id="copySolo">Copy homework link</button><span id="copyStatus" role="status"></span>
+<p>Students keep their own workbook and decision note. No session is needed. In class, ask for a decision before revealing the results. Compare the two rules at 0.8% uptake and ask what evidence would justify a launch.</p>
+<details><summary>Optional decision poll · count local vote files</summary>
+<p>Collect one choice-only file per student through an anonymous channel. Select all files together. Each valid file counts once per selection. Duplicate votes cannot be detected. Files are read in this browser only. Results disappear when you reload.</p>
+<label>Choice files (.txt) <input type="file" id="votes5" accept=".txt" multiple></label>
+<p id="ballotStatus" role="status">No votes loaded.</p><div id="tallies"></div>
+<button type="button" id="clearVotes">Clear poll</button></details></div></template>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id);
+ const panel=by('case-panel-chapter5');if(!panel)return;
+ panel.querySelector('a.case').after(by('homework5').content.cloneNode(true));
+ by('copySolo').onclick=async()=>{const url=by('soloLink').href;try{await navigator.clipboard.writeText(url);by('copyStatus').textContent='Link copied.';}catch{by('copyStatus').textContent=url;}};
+ let selection=0;
+ const options={now:'Invest now',conditional:'Invest subject to conditions',reject:'Reject'};
+ by('votes5').onchange=async()=>{
+  const token=++selection,counts={now:0,conditional:0,reject:0};
+  const files=Array.from(by('votes5').files);
+  let total=0;
+  for(const file of files){
+   if(token!==selection)return;
+   if(file.size>64)continue;
+   try{const match=/^GREEN-WHEELS-V1\|(now|conditional|reject)$/.exec((await file.text()).trim());
+   if(match){counts[match[1]]++;total++;}}catch{}
+  }
+  if(token!==selection)return;
+  by('ballotStatus').textContent=total+' valid · '+(files.length-total)+' ignored';
+  by('tallies').replaceChildren();
+  for(const id of Object.keys(options)){
+   const row=document.createElement('label'),bar=document.createElement('progress');
+   row.textContent=options[id]+' · '+counts[id]+' ('+(total?Math.round(counts[id]*100/total):0)+'%)';
+   bar.max=total||1;bar.value=counts[id];row.append(bar);by('tallies').append(row);
+  }
+ };
+ by('clearVotes').onclick=()=>{selection++;by('votes5').value='';by('tallies').replaceChildren();by('ballotStatus').textContent='No votes loaded.';};
+})();
+</script></body>
 </html>
