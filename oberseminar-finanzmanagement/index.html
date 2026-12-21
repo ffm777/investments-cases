@@ -7,7 +7,7 @@
   <meta name="description" content="Eine interaktive Fallstudie zur Unternehmensbewertung im Oberseminar Finanzmanagement. Bewerten Sie die Mainwerk Pumpen AG mit DCF und Multiplikatoren.">
   <title>Mainwerk Pumpen AG · Oberseminar Finanzmanagement</title>
   <link rel="icon" type="image/svg+xml" href="./assets/signet.svg">
-  <link rel="stylesheet" href="./style.css?v=hsrm">
+  <link rel="stylesheet" href="./style.css?v=teile">
   <link rel="stylesheet" href="./workbook.css?v=3">
 </head>
 <body>
@@ -51,20 +51,30 @@
         <p class="section-kicker"><span></span>Ausgangslage</p>
         <h2 id="mandate-title">Ihr Bewertungsauftrag</h2>
         <p>Die Mainwerk Pumpen AG fertigt Prozesspumpen für Industriekunden. Im Jahr 2026 verkaufte das Unternehmen 5.000 Pumpen und erzielte 100 Mio. € Umsatz. Nun prüfen die Eigentümer den Verkauf eines Aktienpakets.</p>
-        <p>Welchen Wert je Aktie rechtfertigen die künftigen Free Cash Flows? Prüfen Sie Ihre Schätzung anhand der Börsenbewertung dreier Vergleichsunternehmen und ordnen Sie das Kaufangebot ein.</p>
+        <p>Welchen Wert je Aktie rechtfertigen die künftigen Free Cash Flows? Ordnen Sie das Angebot zunächst anhand Ihrer DCF-Bewertung ein. Im Januar prüfen Sie Ihr Urteil anhand dreier börsennotierter Vergleichsunternehmen.</p>
         <div class="study-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3.8h8l4 4V20H5V3.8h2Zm7 .3v4.5h4.5M8.5 12h7m-7 3.5h7"/></svg>
-          <p>Sie beginnen mit einer leeren Plan-GuV. Nach jedem gelösten Schritt kommen im selben Tabellenblatt neue Zeilen hinzu. Mit Ihren Formeln und Ergebnissen rechnen Sie bis zum Wert je Aktie weiter.</p>
+          <p>Teil 1 endet mit Ihrem Zwischenfazit zum Kaufangebot. Im Januar rechnen Sie im selben Bewertungsblatt weiter.</p>
         </div>
+        <details class="hint" id="import-panel">
+          <summary>Gesicherten DCF-Stand laden</summary>
+          <p>Wählen Sie die Sicherungsdatei aus Teil 1, wenn Sie den Browser oder das Gerät gewechselt haben.</p>
+          <input type="file" id="load-dcf" accept=".json" aria-label="DCF-Sicherungsdatei auswählen">
+          <p id="load-message" role="status"></p>
+        </details>
       </section>
       <section class="route" aria-labelledby="route-title">
         <p class="section-kicker"><span></span>Bearbeitung</p>
-        <h2 id="route-title">Die sechs Schritte</h2>
+        <h2 id="route-title">Zwei Seminartermine</h2>
+        <h3>Teil 1 · DCF-Bewertung</h3>
         <ol class="outline">
           <li><span>01</span>EBIT-Prognose</li>
           <li><span>02</span>Free Cash Flows</li>
           <li><span>03</span>Kapitalkosten</li>
-          <li><span>04</span>DCF-Bewertung</li>
+          <li><span>04</span>DCF-Wert und Zwischenfazit</li>
+        </ol>
+        <h3>Teil 2 · Marktvergleich im Januar</h3>
+        <ol class="outline" start="5">
           <li><span>05</span>Multiplikatoren</li>
           <li><span>06</span>Werturteil zum Kaufangebot</li>
         </ol>
@@ -74,6 +84,6 @@
   <main id="workspace" class="shell" hidden></main>
   <noscript><p class="shell">Bitte aktivieren Sie JavaScript, um die Fallstudie zu bearbeiten.</p></noscript>
   <footer><div class="shell footer-inner"><span>Oberseminar Finanzmanagement <span class="dot">·</span> Prof. Dr. Carlo Kraemer</span><span>Fiktiver Lehrfall <span class="dot">·</span> Kapitel III und IV</span></div></footer>
-  <script type="module" src="./app.mjs?v=4"></script>
+  <script type="module" src="./app.mjs?v=teile"></script>
 </body>
 </html>

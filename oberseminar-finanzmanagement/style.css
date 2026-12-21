@@ -283,3 +283,20 @@ footer { border-top: 1px solid var(--line); margin-top: 1.6rem; }
   .study-path [aria-current=step] .step-number { outline:2px solid var(--violet); outline-offset:2px; }
   .finished-sheet { padding:.65rem .5rem; }
 }
+
+.route h3 { margin: 1.15rem 0 .4rem; font-size: 1.06rem; }
+#import-panel input { display:block; max-width:100%; margin-top:.8rem; font-size:.9rem; }
+.study-path.dcf-path .step-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.dcf-values { grid-template-columns:repeat(3,minmax(0,1fr)); margin-block:1.4rem; }
+.dcf-values dd { font-size:1.45rem; }
+.interim .choice-item { cursor:pointer; padding:.78rem; }
+.interim .pause { display:block; padding:1.1rem 1.3rem; }
+.interim .pause p { margin:.6rem 0; }
+.pause .button-secondary { margin-top:.35rem; }
+@media (max-width:560px) {
+  .dcf-values { grid-template-columns:1fr; }
+  .dcf-values > div { display:flex; justify-content:space-between; align-items:center; gap:.3rem; }
+  .dcf-values > div + div { border-left:0; border-top:1px solid var(--line); }
+  .dcf-values dd { font-size:1.12rem; }
+  .path-meta { flex-wrap:wrap; gap:.25rem .7rem; }
+}
