@@ -11,7 +11,7 @@ const storageKey = 'hsrm-mainwerk-arbeitsblatt-v2';
 const last = stages.length;
 const partOne = 4;
 const checkpoint = 'zwischenfazit';
-const release = Date.parse('2027-01-01T00:00:00+01:00');
+const release = Date.parse('2027-01-13T00:00:00+01:00');
 const offer = caseSummary.comparisons.find(item => item.label === 'Kaufangebot').value;
 const euro = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
 const rowsThrough = stages.map((_, i) => stages.slice(0, i + 1).flatMap(step => step.rows));
@@ -57,11 +57,10 @@ function restore(stored) {
 }
 let state = restore(load(storageKey));
 function released() {
-  return Date.now() >= release || state.completed > partOne ||
-    Object.keys(state.raw).some(addr=>cellsByStage.get(addr)>=partOne);
+  return Date.now() >= release;
 }
 function resume() {
-  if(state.completed === partOne && (!state.verdict || !released()))return checkpoint;
+  if(state.completed >= partOne && (!state.verdict || !released()))return checkpoint;
   return state.completed;
 }
 function allowed(index) {
@@ -97,7 +96,7 @@ function save() {
 function labelStart() {
   const hasEntries = Object.values(state.raw).some(Boolean) || state.choice !== '';
   for (const label of document.querySelectorAll('[data-start-label]')) {
-    if (state.completed===last) label.textContent='Ergebnisse ansehen';
+    if (state.completed===last && released()) label.textContent='Ergebnisse ansehen';
     else if (resume()===checkpoint) label.textContent=state.verdict?'Zwischenfazit ansehen':'Zum DCF-Zwischenfazit';
     else if (state.completed>=partOne) label.textContent=state.opened>=partOne?'Teil 2 fortsetzen':'Teil 2 starten';
     else label.textContent=hasEntries?'Teil 1 fortsetzen':'Teil 1 starten';
@@ -178,7 +177,7 @@ function interim() {
   const summary=`<p class="intro">Der Käufer bietet je Aktie ${euro.format(difference)} mehr als Ihren DCF-Wert. Unter den getroffenen Annahmen ist das Angebot für die Eigentümer attraktiv.</p>
     <p>Ein großer Teil des Unternehmenswerts stammt aus den Cashflows nach 2029. Steigen diese stärker als die angenommenen 2 % pro Jahr, könnte Mainwerk mehr wert sein. Vor einer Zusage sollten die Eigentümer prüfen, welche Aufträge und Investitionen dieses Wachstum tragen.</p>
     <section class="study-note pause"><h2>Teil 1 ist abgeschlossen</h2>
-    <p>${released()?'In Teil 2 prüfen Sie Ihr Zwischenfazit anhand von KGV und EV/EBITDA.':'Hier endet der erste Seminartermin. Ab dem 1. Januar 2027 können Sie über „Teil 2 starten“ auf der Startseite mit den Multiplikatoren weiterarbeiten.'}</p>
+    <p>${released()?'In Teil 2 prüfen Sie Ihr Zwischenfazit anhand von KGV und EV/EBITDA.':'Hier endet der erste Seminartermin. Ab dem 13. Januar 2027 können Sie über „Teil 2 starten“ auf der Startseite mit den Multiplikatoren weiterarbeiten.'}</p>
     <p id="save-note"></p><button class="button-secondary" id="save-dcf">DCF-Stand als Datei sichern</button></section>`;
   return `<div class="conclusion interim"><p class="eyebrow">Zwischenfazit · Teil 1</p>
     <h1 class="step-title" id="step-title" tabindex="-1">Wie attraktiv ist das Kaufangebot?</h1>
