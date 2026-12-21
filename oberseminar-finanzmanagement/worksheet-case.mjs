@@ -39,6 +39,7 @@ function yearly(stage, optionsForColumn) {
 }
 
 const salesPlan = ebit.exhibits[0];
+const moneyFormat = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const productionPlan = cashFlow.exhibits[0];
 const capitalInputs = capital.exhibits[0];
 const financing = dcf.exhibits[1];
@@ -76,8 +77,19 @@ export const stages = [
   },
   {
     ...cashFlow,
-    exhibits: [{...productionPlan, title:'Zusätzliche Angaben zur FCF-Planung', rows:[productionPlan.rows[3]]}],
-    prompt: 'Nutzen Sie Ihre GuV aus Schritt 1. Ermitteln Sie die jährliche Veränderung des operativen NWC und leiten Sie daraus mit dem EBIT des jeweiligen Jahres den Free Cash Flow vor Finanzierung her. Nutzen Sie Zeile 22 für die drei Ergebnisse in Mio. €.',
+    exhibits: [
+      {
+        title:'Ausgangslage am 31.12.2026 (Jahr 0)',
+        headers:['Kennzahl','Mio. €'],
+        rows:[['Umsatz 2026','100,00'],['Operatives Net Working Capital (NWC)',moneyFormat.format(financialPeriods[0].openingNwc)]],
+        note:'Das NWC zum 31.12.2026 ist der Anfangsbestand für 2027. An jedem Jahresende sind 12 % des Jahresumsatzes im NWC gebunden.'
+      },
+      {...productionPlan, title:'Sachinvestitionen in Mio. €', rows:[productionPlan.rows[3]],
+        note:'Der Ertragsteuersatz beträgt 30 %. Außer den Abschreibungen gibt es keine weiteren zahlungsunwirksamen Posten.'}
+    ],
+    intro:'Mainwerk investiert in Prüfstände und Montageplätze. Mit dem Umsatz wachsen auch Vorräte und Kundenforderungen. Ende 2029 endet die Detailplanung. Mainwerk führt den Betrieb ab 2030 fort und benötigt das gebundene NWC weiterhin.',
+    prompt:'Berechnen Sie für 2027 bis 2029 jeweils die Veränderung des NWC gegenüber dem Vorjahresende. Leiten Sie mit dem EBIT aus Ihrer GuV die Free Cash Flows vor Finanzierung ab und tragen Sie diese in Zeile 22 in Mio. € ein.',
+    hint:'Veränderung des NWC = Endbestand − Anfangsbestand. Für 2027 beginnen Sie mit 12,00 Mio. €. Auch 2029 zählt nur die Veränderung. Der Terminal Value erfasst die Fortführung ab 2030. Eine vollständige Freisetzung würde eine Abwicklung mit vollständigem Rückfluss voraussetzen. FCF = EBIT × (1 − Steuersatz) + Abschreibungen − Sachinvestitionen − Veränderung des NWC.',
     rows: [section(13,'Free Cash Flows'), ...scratch(14,21), result(22,'Free Cash Flow (Mio. €)',valueColumns)],
     targets: yearly(cashFlow,col => ({address:col+'22', needs:[col+'12']}))
   },
@@ -150,7 +162,6 @@ function ancestors(address, raw, valid, include = () => true) {
   return found;
 }
 
-const moneyFormat = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const listFormat = new Intl.ListFormat('de-DE', { type: 'conjunction' });
 
 function diagnosePlanningError(stageId, target, value) {
@@ -159,6 +170,9 @@ function diagnosePlanningError(stageId, target, value) {
   const matches = candidate => Math.abs(value - candidate) <= target.tolerance + 1e-10;
 
   if (stageId === 'fcf') {
+    if (period === financialPeriods.at(-1) && matches(target.expected + period.closingNwc)) {
+      return { reason:'nwcRelease', detail:'Ihr Ergebnis entspricht einer vollständigen Freisetzung des NWC Ende 2029. Mainwerk produziert weiter. Berücksichtigen Sie auch 2029 nur die Veränderung gegenüber Ende 2028.' };
+    }
     // The closing balance exceeds this year's increase by the opening balance.
     if (!matches(target.expected - period.openingNwc)) return null;
     return {

@@ -1,5 +1,5 @@
 import { steps as legacySteps, summarizeValuation } from './case.mjs?v=3';
-import { stages, validateStage } from './worksheet-case.mjs?v=3';
+import { stages, validateStage } from './worksheet-case.mjs?v=4';
 import { mountWorkbook, sheetValues } from './workbook.mjs?v=3';
 import { calculate, maxFormulaLength } from './formula.mjs?v=3';
 import { migrateWorksheet } from './worksheet-migration.mjs';
